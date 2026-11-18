@@ -226,3 +226,5 @@ checkpoints/
 *.pth
 _solucion/
 _experimentos/
+*.pdf
+HANDOFF.md
