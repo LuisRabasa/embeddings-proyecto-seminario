@@ -1,7 +1,7 @@
 # Dataset común de todos los equipos: no cambien la parte de datos, es la
 # columna comparable de la sesión 3. Se genera con `make_synthetic.py` sin argumentos.
 data_root: data/synthetic
-test_frac: 0.3
+test_frac: 0.2
 gallery_frac: 0.5
 min_images: 2
 image_size: 32

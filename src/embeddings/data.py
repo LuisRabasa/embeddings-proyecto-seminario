@@ -41,7 +41,7 @@ class Split:
 
 def make_open_set_split(
     root: Path,
-    test_frac: float = 0.3,
+    test_frac: float = 0.2,
     test_ids: list[str] | None = None,
     gallery_frac: float = 0.5,
     val_frac: float = 0.1,

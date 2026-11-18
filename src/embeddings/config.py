@@ -10,7 +10,7 @@ import yaml
 class Config:
     # datos
     data_root: str = "data/synthetic"
-    test_frac: float = 0.3
+    test_frac: float = 0.2
     # si se da, estas identidades van a prueba y se ignora test_frac (MNIST: 8 y 9)
     test_ids: list[str] | None = None
     gallery_frac: float = 0.5
