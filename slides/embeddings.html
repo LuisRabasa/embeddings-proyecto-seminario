@@ -211,7 +211,7 @@ body:not(.show-index) #index{display:none}
   <div class="inner">
     <p class="eyebrow">ITAM · Maestría en Ciencia de Datos</p>
     <h1>Embeddings para imágenes</h1>
-    <p class="lede" style="margin-top:20px">Cómo enseñarle a una red a medir parecido, y no solo a repartir etiquetas.</p>
+    <p class="lede" style="margin-top:20px">Cómo enseñarle a una red a medir parecido, y no sólo a repartir etiquetas.</p>
     <div class="meta">
       <div><dt>Imparte</dt><dd>Felipe Gerard Valdés</dd></div>
       <div><dt>Duración</dt><dd>3 sesiones · 6 horas</dd></div>
@@ -278,8 +278,7 @@ body:not(.show-index) #index{display:none}
     <div class="plan">
       <span>0:15 · Recap de redes</span><span>0:20 · El problema</span>
       <span>0:20 · Arquitectura</span><span>0:05 · Receso</span>
-      <span>0:40 · Funciones de pérdida</span><span>0:20 · Evaluación</span>
-      <span>0:15 · En producción</span>
+      <span>0:40 · Funciones de pérdida</span><span>0:35 · Evaluación</span>
     </div>
   </div>
 </section>
@@ -1220,71 +1219,123 @@ body:not(.show-index) #index{display:none}
 </section>
 
 <!-- ============ EVAL 1 ============ -->
-<section class="slide" data-sec="Sesión 1 · Evaluación" data-title="Los dos protocolos">
+<section class="slide" data-sec="Sesión 1 · Evaluación" data-title="Los tres casos de uso">
   <div class="head">
-    <p class="eyebrow">Evaluación · 1 de 4</p>
-    <h2>No hay accuracy. Hay dos preguntas distintas.</h2>
+    <p class="eyebrow">Evaluación · 1 de 6</p>
+    <h2>No hay accuracy. Hay tres preguntas distintas.</h2>
   </div>
   <div class="fill">
-    <figure>
-      <svg viewBox="0 0 1080 290" role="img" aria-label="Dos protocolos de evaluación: verificación uno a uno, que compara un par contra un umbral, e identificación uno a N, que ordena una galería y revisa si el acierto quedó entre los primeros.">
-        <defs><marker id="ar4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-          <path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker></defs>
-
-        <text x="20" y="18" font-size="14" font-weight="600" fill="var(--c-pos)">Verificación · 1:1</text>
-        <text x="20" y="40" font-size="13" fill="currentColor" opacity=".7">“¿Esta selfie es de la persona de la INE?”</text>
-        <rect x="20" y="54" width="490" height="150" rx="9" fill="var(--surface)" stroke="var(--c-pos)" stroke-width="1.4"/>
-        <rect x="48" y="82" width="62" height="62" rx="5" fill="var(--surface-2)" stroke="currentColor" stroke-width="1.2"/>
-        <rect x="48" y="154" width="62" height="34" rx="5" fill="none" stroke="none"/>
-        <rect x="128" y="82" width="62" height="62" rx="5" fill="var(--surface-2)" stroke="currentColor" stroke-width="1.2"/>
-        <text x="79" y="118" text-anchor="middle" font-size="11.5" fill="currentColor">selfie</text>
-        <text x="159" y="118" text-anchor="middle" font-size="11.5" fill="currentColor">INE</text>
-        <line x1="196" y1="113" x2="238" y2="113" stroke="currentColor" stroke-width="1.5" opacity=".5" marker-end="url(#ar4)"/>
-        <rect x="244" y="88" width="106" height="50" rx="6" fill="var(--c-pos-soft)" stroke="var(--c-pos)" stroke-width="1.4"/>
-        <text x="297" y="110" text-anchor="middle" font-size="12.5" fill="var(--c-pos)">cos(z_A, z_B)</text>
-        <text x="297" y="128" text-anchor="middle" font-size="14" font-weight="600" fill="var(--c-pos)">0.71</text>
-        <line x1="356" y1="113" x2="398" y2="113" stroke="currentColor" stroke-width="1.5" opacity=".5" marker-end="url(#ar4)"/>
-        <rect x="404" y="88" width="86" height="50" rx="6" fill="var(--surface-2)" stroke="currentColor" stroke-width="1.3"/>
-        <text x="447" y="106" text-anchor="middle" font-size="11.5" fill="currentColor" opacity=".7">umbral 0.62</text>
-        <text x="447" y="126" text-anchor="middle" font-size="13.5" font-weight="600" fill="var(--green-ink)">sí</text>
-        <text x="265" y="232" font-size="13" fill="currentColor" opacity=".72">No hay catálogo. Hay un <tspan font-weight="600">umbral</tspan>, y</text>
-        <text x="265" y="252" font-size="13" fill="currentColor" opacity=".72">elegirlo es decidir qué error te duele más.</text>
-        <text x="265" y="276" font-size="12.5" font-weight="600" fill="var(--c-pos)" text-anchor="start">Métricas: ROC · TAR@FAR · EER</text>
-
-        <line x1="540" y1="10" x2="540" y2="280" stroke="currentColor" stroke-width="1" opacity=".2"/>
-
-        <text x="570" y="18" font-size="14" font-weight="600" fill="var(--c-neg)">Identificación · 1:N</text>
-        <text x="570" y="40" font-size="13" fill="currentColor" opacity=".7">“¿Quién entró por el torniquete, de entre los empleados?”</text>
-        <rect x="570" y="54" width="490" height="150" rx="9" fill="var(--surface)" stroke="var(--c-neg)" stroke-width="1.4"/>
-        <rect x="596" y="88" width="58" height="58" rx="5" fill="var(--surface-2)" stroke="currentColor" stroke-width="1.2"/>
-        <text x="625" y="121" text-anchor="middle" font-size="11.5" fill="currentColor">query</text>
-        <line x1="660" y1="117" x2="698" y2="117" stroke="currentColor" stroke-width="1.5" opacity=".5" marker-end="url(#ar4)"/>
-        <rect x="704" y="74" width="120" height="86" rx="6" fill="var(--c-neg-soft)" stroke="var(--c-neg)" stroke-width="1.4"/>
-        <text x="764" y="98" text-anchor="middle" font-size="12.5" font-weight="600" fill="var(--c-5)">galería</text>
-        <text x="764" y="118" text-anchor="middle" font-size="11.5" fill="var(--c-5)" opacity=".85">N identidades</text>
-        <text x="764" y="138" text-anchor="middle" font-size="11.5" fill="var(--c-5)" opacity=".85">conocidas</text>
-        <line x1="830" y1="117" x2="868" y2="117" stroke="currentColor" stroke-width="1.5" opacity=".5" marker-end="url(#ar4)"/>
-        <g font-size="12" font-family="monospace">
-          <rect x="874" y="76" width="164" height="20" rx="3" fill="var(--green-tint)" stroke="var(--green)" stroke-width="1.2"/>
-          <text x="884" y="91" fill="var(--green-ink)">1 · id_042   0.83  ✓</text>
-          <rect x="874" y="100" width="164" height="20" rx="3" fill="var(--surface-2)"/>
-          <text x="884" y="115" fill="currentColor" opacity=".7">2 · id_117   0.74</text>
-          <rect x="874" y="124" width="164" height="20" rx="3" fill="var(--surface-2)"/>
-          <text x="884" y="139" fill="currentColor" opacity=".7">3 · id_008   0.69</text>
-        </g>
-        <text x="815" y="232" font-size="13" fill="currentColor" opacity=".72">Ordenas todo el catálogo y preguntas si el</text>
-        <text x="815" y="252" font-size="13" fill="currentColor" opacity=".72">correcto quedó entre los primeros k.</text>
-        <text x="815" y="276" font-size="12.5" font-weight="600" fill="var(--c-5)">Métricas: Recall@k · mAP</text>
-      </svg>
-      <figcaption>La diferencia es si alguien <strong>afirma</strong> una identidad. Validar una selfie contra la INE al abrir una cuenta es verificación: hay una afirmación y un solo par. Reconocer quién entra sin que muestre nada es identificación. Hasta un control de acceso cambia de protocolo según si pide tarjeta.</figcaption>
-    </figure>
+    <div class="cols c3" style="align-items:stretch">
+      <div class="card" style="border-color:var(--c-pos);border-width:1.5px">
+        <h3 style="color:var(--c-pos)">Verificación · 1:1</h3>
+        <p class="small" style="color:var(--ink-soft);margin-top:4px">“¿Esta selfie es de la persona de la INE?”</p>
+        <svg viewBox="0 0 300 130" role="img" aria-label="Verificación: la selfie y la INE dan un coseno de 0.71, que pasa el umbral de 0.62: sí." style="width:100%;margin:14px 0 8px">
+          <defs><marker id="ar4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker></defs>
+          <rect x="6" y="14" width="58" height="46" rx="5" fill="var(--surface-2)" stroke="currentColor" stroke-width="1.2"/>
+          <text x="35" y="42" text-anchor="middle" font-size="12" fill="currentColor">selfie</text>
+          <rect x="6" y="70" width="58" height="46" rx="5" fill="var(--surface-2)" stroke="currentColor" stroke-width="1.2"/>
+          <text x="35" y="98" text-anchor="middle" font-size="12" fill="currentColor">INE</text>
+          <line x1="68" y1="40" x2="96" y2="58" stroke="currentColor" stroke-width="1.4" opacity=".5" marker-end="url(#ar4)"/>
+          <line x1="68" y1="92" x2="96" y2="74" stroke="currentColor" stroke-width="1.4" opacity=".5" marker-end="url(#ar4)"/>
+          <rect x="102" y="42" width="78" height="46" rx="6" fill="var(--c-pos-soft)" stroke="var(--c-pos)" stroke-width="1.4"/>
+          <text x="141" y="61" text-anchor="middle" font-size="12" fill="var(--c-pos)">coseno</text>
+          <text x="141" y="79" text-anchor="middle" font-size="14" font-weight="600" fill="var(--c-pos)">0.71</text>
+          <line x1="184" y1="65" x2="206" y2="65" stroke="currentColor" stroke-width="1.4" opacity=".5" marker-end="url(#ar4)"/>
+          <rect x="212" y="42" width="82" height="46" rx="6" fill="var(--surface-2)" stroke="currentColor" stroke-width="1.2"/>
+          <text x="253" y="61" text-anchor="middle" font-size="11.5" fill="currentColor" opacity=".7">umbral 0.62</text>
+          <text x="253" y="79" text-anchor="middle" font-size="14" font-weight="600" fill="var(--green-ink)">sí</text>
+        </svg>
+        <p class="small" style="color:var(--ink-soft)">Alguien <strong>afirma</strong> una identidad y se compara un solo par.</p>
+        <p class="small" style="margin-top:8px"><strong>Responde:</strong> sí o no.</p>
+      </div>
+      <div class="card" style="border-color:var(--c-neg);border-width:1.5px">
+        <h3 style="color:var(--c-5)">Identificación closed-set · 1:N</h3>
+        <p class="small" style="color:var(--ink-soft);margin-top:4px">“¿Qué modelo de coche es este?”</p>
+        <svg viewBox="0 0 300 130" role="img" aria-label="Identificación closed-set: la query se compara contra toda la galería y sale una lista ordenada; el correcto queda primero." style="width:100%;margin:14px 0 8px">
+          <rect x="6" y="42" width="52" height="46" rx="5" fill="var(--surface-2)" stroke="currentColor" stroke-width="1.2"/>
+          <text x="32" y="70" text-anchor="middle" font-size="12" fill="currentColor">query</text>
+          <line x1="62" y1="65" x2="84" y2="65" stroke="currentColor" stroke-width="1.4" opacity=".5" marker-end="url(#ar4)"/>
+          <rect x="90" y="32" width="76" height="66" rx="6" fill="var(--c-neg-soft)" stroke="var(--c-neg)" stroke-width="1.4"/>
+          <text x="128" y="62" text-anchor="middle" font-size="12.5" font-weight="600" fill="var(--c-5)">galería</text>
+          <text x="128" y="80" text-anchor="middle" font-size="11" fill="var(--c-5)" opacity=".85">N modelos</text>
+          <line x1="170" y1="65" x2="188" y2="65" stroke="currentColor" stroke-width="1.4" opacity=".5" marker-end="url(#ar4)"/>
+          <g font-size="11.5" font-family="monospace">
+            <rect x="194" y="32" width="100" height="20" rx="3" fill="var(--green-tint)" stroke="var(--green)" stroke-width="1.2"/>
+            <text x="201" y="46" fill="var(--green-ink)">1 · id_042 ✓</text>
+            <rect x="194" y="55" width="100" height="20" rx="3" fill="var(--surface-2)"/>
+            <text x="201" y="69" fill="currentColor" opacity=".7">2 · id_117</text>
+            <rect x="194" y="78" width="100" height="20" rx="3" fill="var(--surface-2)"/>
+            <text x="201" y="92" fill="currentColor" opacity=".7">3 · id_008</text>
+          </g>
+        </svg>
+        <p class="small" style="color:var(--ink-soft)">La respuesta correcta <strong>siempre está</strong> en la galería: el catálogo tiene todos los modelos.</p>
+        <p class="small" style="margin-top:8px"><strong>Responde:</strong> una lista ordenada.</p>
+      </div>
+      <div class="card" style="border-color:var(--green);border-width:1.5px">
+        <h3 style="color:var(--green-ink)">Identificación open-set · 1:N</h3>
+        <p class="small" style="color:var(--ink-soft);margin-top:4px">“¿Quién entra por el torniquete?”</p>
+        <svg viewBox="0 0 300 130" role="img" aria-label="Identificación open-set: la query se compara contra la galería, pero el primero tiene coseno 0.48, debajo del umbral de 0.62: no es nadie de la galería." style="width:100%;margin:14px 0 8px">
+          <rect x="6" y="42" width="52" height="46" rx="5" fill="var(--surface-2)" stroke="currentColor" stroke-width="1.2"/>
+          <text x="32" y="70" text-anchor="middle" font-size="12" fill="currentColor">query</text>
+          <line x1="62" y1="65" x2="84" y2="65" stroke="currentColor" stroke-width="1.4" opacity=".5" marker-end="url(#ar4)"/>
+          <rect x="90" y="32" width="76" height="66" rx="6" fill="var(--green-tint)" stroke="var(--green)" stroke-width="1.4"/>
+          <text x="128" y="62" text-anchor="middle" font-size="12.5" font-weight="600" fill="var(--green-ink)">galería</text>
+          <text x="128" y="80" text-anchor="middle" font-size="11" fill="var(--green-ink)" opacity=".85">empleados</text>
+          <line x1="170" y1="65" x2="188" y2="65" stroke="currentColor" stroke-width="1.4" opacity=".5" marker-end="url(#ar4)"/>
+          <g font-size="11.5" font-family="monospace">
+            <rect x="194" y="32" width="100" height="20" rx="3" fill="var(--surface-2)"/>
+            <text x="201" y="46" fill="currentColor" opacity=".8">id_117 · 0.48</text>
+          </g>
+          <text x="244" y="72" text-anchor="middle" font-size="11.5" fill="currentColor" opacity=".7">umbral 0.62</text>
+          <text x="244" y="94" text-anchor="middle" font-size="14" font-weight="600" fill="var(--c-5)">nadie</text>
+        </svg>
+        <p class="small" style="color:var(--ink-soft)">Puede llegar alguien que <strong>no está</strong> en la galería. Hay que ordenar <em>y</em> poner umbral al primero.</p>
+        <p class="small" style="margin-top:8px"><strong>Responde:</strong> quién, o nadie.</p>
+      </div>
+    </div>
   </div>
+  <div class="notes">Dos preguntas separan los casos: ¿alguien afirma una identidad? (1:1 contra 1:N) y ¿la persona seguro está en la galería? (closed-set contra open-set). Hasta un control de acceso cambia de caso según si pide tarjeta: con tarjeta es verificación, sin tarjeta es identificación open-set. El ejercicio mide closed-set: cada query de prueba tiene su identidad en la galería.</div>
 </section>
 
 <!-- ============ EVAL 2 ============ -->
+<section class="slide" data-sec="Sesión 1 · Evaluación" data-title="La métrica depende del uso">
+  <div class="head">
+    <p class="eyebrow">Evaluación · 2 de 6</p>
+    <h2>La métrica la determina el caso de uso</h2>
+  </div>
+  <div class="fill">
+    <table>
+      <thead><tr><th style="width:24%">Caso</th><th style="width:38%">Lo que te importa</th><th>Se mide con</th></tr></thead>
+      <tbody>
+        <tr><td class="k">Verificación · 1:1</td><td>Cuántos genuinos pasan, sin dejar pasar impostores.</td><td><strong>TAR@FAR</strong>, al FAR que tolere quien paga el error.</td></tr>
+        <tr><td class="k">Identificación closed-set</td><td>Que el correcto salga primero, o entre los primeros k.</td><td><strong>Recall@k</strong>; <strong>mAP</strong> si importa todo el orden.</td></tr>
+        <tr><td class="k">Identificación open-set</td><td>Cuántos empleados pasan, dada la tasa de extraños que se cuelan.</td><td><strong>TAR@FAR</strong>, con el FAR medido contra <em>tu</em> galería: crece con su tamaño.</td></tr>
+      </tbody>
+    </table>
+    <div class="cols c2" style="margin-top:22px;align-items:start">
+      <div class="card flat">
+        <h3>¿Y las de clasificación?</h3>
+        <p class="small" style="color:var(--ink-soft);margin-top:6px">La verificación <em>es</em> clasificación binaria sobre pares, “misma / distinta identidad”: TAR y FAR son su TPR y su FPR. Pero se reporta un punto de la curva, no el AUC: el AUC promedia la zona de FAR alto, donde nadie opera.</p>
+      </div>
+      <div class="card" style="border-color:var(--green);border-width:1.5px">
+        <h3>Lo que reportan en su trabajo</h3>
+        <ul class="ticks" style="margin-top:8px;font-size:16px">
+          <li><strong>Recall@1</strong>: la cifra que compara entre equipos.</li>
+          <li><strong>mAP</strong>: si ordena bien todo, no solo el primero.</li>
+          <li><strong>TAR@FAR = 10⁻²</strong>: si un umbral separa bien.</li>
+        </ul>
+        <p class="small" style="color:var(--ink-soft);margin-top:8px">Las tres salen de <code>evaluate.py</code>. Y digan cuál importaría en el caso de uso de su dataset, y por qué.</p>
+      </div>
+    </div>
+  </div>
+  <div class="notes">El mensaje: medir esto es más complicado que una clasificación, y no hay una métrica correcta en abstracto. Las siguientes dos láminas explican cada una. En el torniquete, que pase un empleado reconocido como otro empleado casi no importa: por eso TAR@FAR simple sirve. La literatura lo llama TPIR@FPIR (NIST reporta FNIR = 1 − TPIR; en artículos viejos, DIR@FAR), y ahí sí cuenta como error confundir a un empleado con otro. La trampa del tamaño: si mides el FAR por par, el FAR por búsqueda contra N identidades es ≈ 1 − (1 − FAR)^N. Con 10 000 empleados y FAR de 10⁻⁴ por par, ≈ 0.63: cerca de 6 de cada 10 extraños se cuelan.</div>
+</section>
+
+<!-- ============ EVAL 3 ============ -->
 <section class="slide" data-sec="Sesión 1 · Evaluación" data-title="Recall@k y mAP">
   <div class="head">
-    <p class="eyebrow">Evaluación · 2 de 4</p>
+    <p class="eyebrow">Evaluación · 3 de 6</p>
     <h2>Recall@k y mAP</h2>
   </div>
   <div class="fill">
@@ -1333,11 +1384,11 @@ body:not(.show-index) #index{display:none}
         </div>
         <div class="card">
           <h3>Recall@5</h3>
-          <p class="small" style="color:var(--ink-soft)">Realista cuando hay un humano revisando: “dame cinco candidatos”. Casi siempre mucho más alto que Recall@1.</p>
+          <p class="small" style="color:var(--ink-soft)">¿Hay al menos uno correcto entre los primeros cinco? Realista cuando hay un humano revisando: “dame cinco candidatos”.</p>
         </div>
         <div class="card">
           <h3>mAP</h3>
-          <p class="small" style="color:var(--ink-soft)">Promedia la precisión en cada posición donde hay un acierto. Castiga meter basura arriba. La métrica de un buscador.</p>
+          <p class="small" style="color:var(--ink-soft)">En cada acierto del ranking mide la precisión: qué fracción de los resultados hasta ahí es correcta. Promedia eso por query y luego entre queries. Castiga meter basura arriba.</p>
         </div>
         <div class="card flat">
           <p class="small" style="color:var(--ink-soft)"><strong>Regla de la casa:</strong> la query nunca se cuenta a sí misma como acierto. Es el bug número uno y da resultados espectaculares que no son reales.</p>
@@ -1347,10 +1398,10 @@ body:not(.show-index) #index{display:none}
   </div>
 </section>
 
-<!-- ============ EVAL 3 ============ -->
+<!-- ============ EVAL 4 ============ -->
 <section class="slide" data-sec="Sesión 1 · Evaluación" data-title="El umbral y TAR@FAR">
   <div class="head">
-    <p class="eyebrow">Evaluación · 3 de 4</p>
+    <p class="eyebrow">Evaluación · 4 de 6</p>
     <h2>El umbral no lo elige el modelo. Lo eliges tú.</h2>
   </div>
   <div class="fill">
@@ -1371,10 +1422,10 @@ body:not(.show-index) #index{display:none}
         <text x="150" y="76" font-size="12.5" font-weight="600" fill="var(--c-neg)">distintas</text>
         <text x="330" y="60" font-size="12.5" font-weight="600" fill="var(--c-pos)">misma</text>
         <text x="330" y="76" font-size="12.5" font-weight="600" fill="var(--c-pos)">identidad</text>
-        <text x="228" y="196" text-anchor="end" font-size="11" fill="var(--c-5)" font-weight="600">falsas</text>
-        <text x="228" y="184" text-anchor="end" font-size="11" fill="var(--c-5)" font-weight="600">aceptaciones →</text>
-        <text x="290" y="196" font-size="11" fill="var(--c-5)" font-weight="600">← falsos</text>
-        <text x="290" y="184" font-size="11" fill="var(--c-5)" font-weight="600">rechazos</text>
+        <text x="252" y="182" text-anchor="end" font-size="11" fill="var(--c-5)" font-weight="600">falsos</text>
+        <text x="252" y="195" text-anchor="end" font-size="11" fill="var(--c-5)" font-weight="600">rechazos</text>
+        <text x="266" y="182" font-size="11" fill="var(--c-5)" font-weight="600">falsas</text>
+        <text x="266" y="195" font-size="11" fill="var(--c-5)" font-weight="600">aceptaciones</text>
 
         <line x1="430" y1="20" x2="430" y2="248" stroke="currentColor" stroke-width="1" opacity=".18"/>
 
@@ -1398,16 +1449,16 @@ body:not(.show-index) #index{display:none}
         <text x="585" y="242" text-anchor="middle" font-size="12" fill="currentColor" opacity=".72">FAR (escala log)</text>
         <text x="585" y="32" text-anchor="middle" font-size="12.5" font-weight="600" fill="currentColor">ROC · TAR vs. FAR</text>
       </svg>
-      <figcaption>El mismo modelo, dos operaciones distintas. Con FAR de 1 en 100 reconoce a poco más de la mitad; con FAR de 1 en 1000, a uno de cada cuatro. Reportar “funciona bien” sin decir a qué FAR no significa nada.</figcaption>
+      <figcaption><strong>TAR</strong> (true accept rate): qué fracción de los pares de la misma identidad pasa el umbral. <strong>FAR</strong> (false accept rate): qué fracción de los pares de identidades distintas pasa. Mover el umbral recorre la curva <strong>ROC</strong>. A FAR de 1 en 100 este modelo reconoce a poco más de la mitad; a 1 en 1000, a uno de cada cuatro.</figcaption>
     </figure>
   </div>
-  <div class="notes">Ejemplo concreto: un torniquete de oficina tolera FAR alto; un sistema que autoriza pagos, no. El umbral lo fija quien asume el costo del error, no quien entrena el modelo.</div>
+  <div class="notes">Ejemplo concreto: un torniquete de oficina tolera FAR alto; un sistema que autoriza pagos, no. El umbral lo fija quien asume el costo del error, no quien entrena el modelo. Decir “funciona bien” sin decir a qué FAR no significa nada. TAR y FAR son la TPR y la FPR de clasificación binaria, aplicadas a pares: la verificación es exactamente un clasificador de “mismo / distinto”.</div>
 </section>
 
-<!-- ============ EVAL 4 ============ -->
+<!-- ============ EVAL 5 ============ -->
 <section class="slide" data-sec="Sesión 1 · Evaluación" data-title="Fuga de identidades">
   <div class="head">
-    <p class="eyebrow">Evaluación · 4 de 4</p>
+    <p class="eyebrow">Evaluación · 5 de 6</p>
     <h2>El error que va a arruinar sus resultados</h2>
   </div>
   <div class="fill">
@@ -1459,86 +1510,10 @@ body:not(.show-index) #index{display:none}
   <div class="notes"><b>Repítelo.</b> Es el error que más veces van a cometer, y en la sesión 2 les toca implementar justo esta separación. Si se llevan esto, la práctica sale.</div>
 </section>
 
-<!-- ============ PROD 1 ============ -->
-<section class="slide" data-sec="Sesión 1 · En producción" data-title="Preentrenados: cuándo no entrenar">
+<!-- ============ PROD ============ -->
+<section class="slide" data-sec="Sesión 1 · Evaluación" data-title="Dónde falla">
   <div class="head">
-    <p class="eyebrow">En producción · 1 de 3</p>
-    <h2>Antes de entrenar nada, prueba lo que ya existe</h2>
-  </div>
-  <div class="fill">
-    <table>
-      <thead><tr><th style="width:17%">Modelo</th><th style="width:27%">Qué aprendió</th><th>Cuándo sirve sin tocarlo</th></tr></thead>
-      <tbody>
-        <tr><td class="k">CLIP</td><td>Alineación imagen–texto sobre cientos de millones de pares web.</td><td>Búsqueda semántica y por texto. Mediocre para distinguir instancias muy parecidas entre sí.</td></tr>
-        <tr><td class="k">DINOv2</td><td>Autosupervisado, sin etiquetas, sobre imágenes curadas.</td><td>El mejor punto de partida genérico para parecido visual. Suele ganarle a un modelo propio mal entrenado.</td></tr>
-        <tr><td class="k">ArcFace / insightface</td><td>Millones de caras con supervisión de identidad.</td><td>Caras. Si tu problema son caras, <strong>usa esto</strong> y no entrenes nada.</td></tr>
-      </tbody>
-    </table>
-    <div class="cols c3" style="margin-top:24px;gap:18px">
-      <div class="card flat"><h3>Úsalo tal cual</h3><p class="small" style="color:var(--ink-soft)">Tu dominio se parece al de entrenamiento y tienes menos de ~50 identidades.</p></div>
-      <div class="card flat"><h3>Fine-tuning</h3><p class="small" style="color:var(--ink-soft)">Tu dominio es distinto (radiografías, satélite, microscopía) y tienes cientos de identidades con varias fotos.</p></div>
-      <div class="card flat"><h3>Desde cero</h3><p class="small" style="color:var(--ink-soft)">Casi nunca. Solo si tus imágenes no se parecen en nada a fotos naturales.</p></div>
-    </div>
-    <p class="small" style="margin-top:20px;text-align:center">La línea base honesta de cualquier proyecto: <strong>DINOv2 congelado, sin entrenar nada.</strong> Si tu modelo no le gana, no tienes modelo.</p>
-  </div>
-  <div class="notes">Este baseline es también un extra del ejercicio. Vale mucho que alguien lo corra: es humillante y educativo a partes iguales.</div>
-</section>
-
-<!-- ============ PROD 2 ============ -->
-<section class="slide" data-sec="Sesión 1 · En producción" data-title="Buscar entre millones">
-  <div class="head">
-    <p class="eyebrow">En producción · 2 de 3</p>
-    <h2>El modelo es la mitad del sistema</h2>
-  </div>
-  <div class="fill">
-    <div class="cols c2" style="align-items:center">
-      <figure>
-        <svg viewBox="0 0 500 260" role="img" aria-label="Búsqueda exacta compara la consulta contra todos los vectores del catálogo; un índice aproximado como HNSW navega un grafo y visita solo una fracción.">
-          <text x="16" y="16" font-size="13" font-weight="600" fill="currentColor" opacity=".75">exacta · O(N)</text>
-          <circle cx="34" cy="60" r="9" fill="var(--ink)"/>
-          <g stroke="currentColor" stroke-width="1" opacity=".38">
-            <line x1="43" y1="60" x2="196" y2="34"/><line x1="43" y1="60" x2="196" y2="54"/>
-            <line x1="43" y1="60" x2="196" y2="74"/><line x1="43" y1="60" x2="196" y2="94"/>
-            <line x1="43" y1="60" x2="196" y2="114"/></g>
-          <g fill="currentColor" opacity=".45">
-            <circle cx="200" cy="34" r="5.5"/><circle cx="200" cy="54" r="5.5"/><circle cx="200" cy="74" r="5.5"/>
-            <circle cx="200" cy="94" r="5.5"/><circle cx="200" cy="114" r="5.5"/></g>
-          <text x="224" y="78" font-size="12.5" fill="currentColor" opacity=".7">las N comparaciones</text>
-          <text x="16" y="160" font-size="13" font-weight="600" fill="var(--green-ink)">HNSW · O(log N)</text>
-          <circle cx="34" cy="204" r="9" fill="var(--ink)"/>
-          <g stroke="currentColor" stroke-width=".8" opacity=".16">
-            <line x1="90" y1="180" x2="150" y2="234"/><line x1="150" y1="176" x2="90" y2="230"/>
-            <line x1="90" y1="180" x2="150" y2="176"/><line x1="90" y1="230" x2="150" y2="234"/>
-            <line x1="150" y1="176" x2="206" y2="204"/><line x1="150" y1="234" x2="206" y2="204"/></g>
-          <g fill="currentColor" opacity=".22">
-            <circle cx="90" cy="180" r="5"/><circle cx="90" cy="230" r="5"/><circle cx="150" cy="176" r="5"/>
-            <circle cx="150" cy="234" r="5"/><circle cx="206" cy="204" r="5"/><circle cx="120" cy="252" r="5"/>
-            <circle cx="176" cy="252" r="5"/><circle cx="62" cy="252" r="5"/></g>
-          <path d="M 43 204 L 84 184 L 146 180 L 202 204" fill="none" stroke="var(--green)" stroke-width="2.6" stroke-linejoin="round"/>
-          <g fill="var(--green)"><circle cx="90" cy="180" r="6"/><circle cx="150" cy="176" r="6"/><circle cx="206" cy="204" r="6"/></g>
-          <text x="230" y="200" font-size="12.5" fill="var(--green-ink)" font-weight="600">un puñado de saltos</text>
-          <text x="230" y="220" font-size="12" fill="currentColor" opacity=".62">recall ~0.95, no 1.0</text>
-        </svg>
-      </figure>
-      <div class="vlist">
-        <ul class="ticks">
-          <li>Hasta <strong>~100 000 vectores</strong>, una multiplicación de matrices en numpy o torch basta. No metas una base vectorial todavía.</li>
-          <li>Arriba de eso: <code>faiss</code>, <code>hnswlib</code>, o un motor con índice vectorial. Cambias exactitud por latencia.</li>
-          <li>Un índice aproximado <strong>tiene su propio recall</strong>. Tu métrica de punta a punta es el recall del modelo por el del índice.</li>
-          <li>Los vectores se re-indexan cuando cambias de modelo. Todos. Guarda siempre la versión del modelo junto al vector.</li>
-        </ul>
-        <div class="card flat">
-          <p class="small" style="color:var(--ink-soft)"><strong>Para el ejercicio:</strong> con unos miles de imágenes, fuerza bruta en torch es más rápido que construir un índice. Montar FAISS y medir la latencia es un extra, no un requisito.</p>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ============ PROD 3 ============ -->
-<section class="slide" data-sec="Sesión 1 · En producción" data-title="Dónde falla">
-  <div class="head">
-    <p class="eyebrow">En producción · 3 de 3</p>
+    <p class="eyebrow">Evaluación · 6 de 6</p>
     <h2>Dónde falla, y a quién le falla</h2>
   </div>
   <div class="fill">
@@ -1551,7 +1526,7 @@ body:not(.show-index) #index{display:none}
         </div>
         <div class="card">
           <h3>Desfase de dominio</h3>
-          <p class="small" style="color:var(--ink-soft)">Entrenaste con fotos de estudio y en producción llegan cámaras de vigilancia nocturnas. El espacio sigue funcionando; ya no funciona para tus datos.</p>
+          <p class="small" style="color:var(--ink-soft)">Entrenaste con fotos de estudio, de frente, y en producción llegan cámaras de vigilancia: de noche, desde arriba, con la cara más girada. El espacio sigue funcionando; ya no funciona para tus datos.</p>
         </div>
       </div>
       <div class="vlist">
@@ -1566,7 +1541,7 @@ body:not(.show-index) #index{display:none}
       </div>
     </div>
   </div>
-  <div class="notes">Si eligen caras para el ejercicio, este es el momento de pedirles que usen un dataset con licencia clara y que no suban fotos de personas reales al repo.</div>
+  <div class="notes">Si eligen caras para el ejercicio, este es el momento de pedirles que usen un dataset con licencia clara y que no suban fotos de personas reales al repo.<br><br>Para platicar, sin lámina. <strong>Antes de entrenar, prueba lo que ya existe:</strong> CLIP para búsqueda semántica y por texto (flojo para distinguir instancias muy parecidas); DINOv2 como mejor punto de partida genérico para parecido visual; insightface si el problema son caras: úsalo y no entrenes nada. Tal cual si el dominio se parece y hay pocas identidades; fine-tuning si el dominio es distinto (radiografías, satélite) y hay cientos de identidades; desde cero, casi nunca. La línea base honesta de cualquier proyecto es DINOv2 congelado: si tu modelo no le gana, no tienes modelo (es un punto extra).<br><br><strong>El modelo es la mitad del sistema:</strong> hasta ~100 000 vectores basta una multiplicación de matrices; arriba de eso, faiss, hnswlib o una base vectorial (HNSW visita un puñado de nodos en vez de los N). Un índice aproximado tiene su propio recall, que se multiplica con el del modelo. Al cambiar de modelo se re-indexan todos los vectores: guarda la versión del modelo junto al vector. En el ejercicio, fuerza bruta basta.</div>
 </section>
 
 <!-- ============ CIERRE S1 ============ -->
@@ -1580,7 +1555,7 @@ body:not(.show-index) #index{display:none}
       <div class="card"><p class="body" style="max-width:none"><strong>1 ·</strong> Un clasificador fija las clases en su arquitectura. Un modelo de embeddings las saca a una tabla de vectores que puedes editar sin reentrenar.</p></div>
       <div class="card"><p class="body" style="max-width:none"><strong>2 ·</strong> Backbone + head + L2-norm. El head de la pérdida se tira; el embedding normalizado es el producto.</p></div>
       <div class="card"><p class="body" style="max-width:none"><strong>3 ·</strong> ArcFace convierte el logit en un ángulo y le exige un margen. No necesita minería de negativos, y por eso desplazó a triplet.</p></div>
-      <div class="card"><p class="body" style="max-width:none"><strong>4 ·</strong> No hay accuracy. Hay Recall@k para buscar y TAR@FAR para verificar, y el umbral es una decisión de negocio.</p></div>
+      <div class="card"><p class="body" style="max-width:none"><strong>4 ·</strong> No hay accuracy. Qué medir depende del uso: Recall@k para buscar, TAR@FAR para verificar. El umbral es una decisión de negocio.</p></div>
       <div class="card" style="border-color:var(--green);border-width:1.5px"><p class="body" style="max-width:none"><strong>5 ·</strong> Si una identidad aparece en entrenamiento y en prueba, tus números no valen nada. <em>La próxima sesión implementan justo esto.</em></p></div>
     </div>
   </div>
@@ -1776,7 +1751,7 @@ body:not(.show-index) #index{display:none}
             nn.Linear(feat_dim, <span class="nu">512</span>),
             nn.BatchNorm1d(<span class="nu">512</span>),
             nn.ReLU(inplace=<span class="kw">True</span>),
-            nn.Linear(<span class="nu">512</span>, dim),
+            nn.Linear(<span class="nu">512</span>, dim),  <span class="cm"># y aquí termina</span>
         )
 
     <span class="kw">def</span> <span class="fn">forward</span>(self, x):
@@ -1793,7 +1768,10 @@ body:not(.show-index) #index{display:none}
           </tbody>
         </table>
         <div class="card flat">
-          <p class="small" style="color:var(--ink-soft)"><strong>Se vale cambiar el head.</strong> Ponerle 3 o 4 capas es un extra válido — pero repórtenlo con la ablación, porque casi siempre <em>no</em> ayuda, y descubrir eso vale más que el punto.</p>
+          <p class="small" style="color:var(--ink-soft)"><strong>Se vale cambiar el head.</strong> Ponerle 3 o 4 capas es un extra válido: reporten qué probaron y qué pasó. Spoiler: casi siempre ayuda poco.</p>
+        </div>
+        <div class="card" style="border-color:var(--c-5);border-width:1.5px">
+          <p class="small" style="color:var(--ink-soft)"><strong style="color:var(--c-5)">⚠ Nada de ReLU después del último Linear.</strong> Dejaría todas las coordenadas ≥ 0: los embeddings se amontonan en una esquina de la esfera y el coseno entre dos de ellos nunca baja de 0.</p>
         </div>
         <div class="card flat">
           <p class="small" style="color:var(--ink-soft)"><strong>Ojo con BatchNorm:</strong> con batches muy chicos se vuelve inestable. Si tienen que bajar a <code>batch_size=8</code>, cámbienlo por <code>nn.LayerNorm</code>.</p>
@@ -1926,6 +1904,7 @@ body:not(.show-index) #index{display:none}
           <li>El nombre de la carpeta <strong>es</strong> la identidad. El código no necesita ningún CSV.</li>
           <li>Una identidad con <strong>una sola imagen</strong> no puede estar en entrenamiento: no hay par positivo que aprender.</li>
           <li>El número entero de la clase se asigna al vuelo y solo existe durante el entrenamiento. En inferencia nunca reaparece.</li>
+          <li>Revisen <strong>a mano</strong> al menos una parte: abran carpetas al azar y confirmen que cada una es una sola identidad. Etiquetas cruzadas, duplicados e imágenes rotas no los atrapa ningún test.</li>
         </ul>
         <div class="card flat">
           <p class="small" style="color:var(--ink-soft)"><strong>Si su dataset no viene así</strong>, el primer trabajo del equipo es convertirlo. Ese script de conversión es parte del entregable y suele ser donde se descubren los problemas reales de los datos.</p>
@@ -1933,7 +1912,7 @@ body:not(.show-index) #index{display:none}
       </div>
     </div>
   </div>
-  <div class="notes">Insiste en la distinción identidad vs clase. “Perro” es una clase; “Firulais” es una identidad. Casi todos los datasets públicos están organizados por clase.</div>
+  <div class="notes">Insiste en la distinción identidad vs clase. “Perro” es una clase; “Firulais” es una identidad. Casi todos los datasets públicos están organizados por clase. Ejemplo real de por qué mirar los datos: el espejo de Cars196 en Hugging Face trae la mitad de las imágenes duplicadas; sin deduplicar, la misma foto cae en galería y en queries.</div>
 </section>
 
 <!-- ============ DATOS 2 ============ -->
@@ -1949,10 +1928,10 @@ body:not(.show-index) #index{display:none}
           <svg viewBox="0 0 480 220" role="img" aria-label="Las identidades se reparten primero entre entrenamiento y prueba. Después, dentro de entrenamiento se apartan unas fotos para validación, y dentro de prueba las imágenes se reparten entre galería y consultas.">
             <text x="16" y="16" font-size="12.5" font-weight="600" fill="currentColor" opacity=".7">1 · repartir IDENTIDADES</text>
             <rect x="16" y="26" width="200" height="52" rx="7" fill="var(--c-pos-soft)" stroke="var(--c-pos)" stroke-width="1.6"/>
-            <text x="116" y="48" text-anchor="middle" font-size="13" font-weight="600" fill="var(--c-pos)">train · 70% de las ids</text>
+            <text x="116" y="48" text-anchor="middle" font-size="13" font-weight="600" fill="var(--c-pos)">train · 80% de las ids</text>
             <text x="116" y="67" text-anchor="middle" font-size="11.5" fill="var(--c-pos)" opacity=".85">todas sus imágenes</text>
             <rect x="230" y="26" width="234" height="52" rx="7" fill="var(--c-neg-soft)" stroke="var(--c-5)" stroke-width="1.6"/>
-            <text x="347" y="48" text-anchor="middle" font-size="13" font-weight="600" fill="var(--c-5)">test · 30% de las ids</text>
+            <text x="347" y="48" text-anchor="middle" font-size="13" font-weight="600" fill="var(--c-5)">test · 20% de las ids</text>
             <text x="347" y="67" text-anchor="middle" font-size="11.5" fill="var(--c-5)" opacity=".9">jamás vistas al entrenar</text>
             <path d="M 347 84 L 347 104" stroke="var(--c-5)" stroke-width="1.8" fill="none"/>
             <path d="M 116 84 L 116 104" stroke="var(--c-pos)" stroke-width="1.8" fill="none"/>
@@ -1980,7 +1959,7 @@ body:not(.show-index) #index{display:none}
       <div class="vlist">
 <pre><span class="kw">def</span> <span class="fn">make_open_set_split</span>(
     root: Path,
-    test_frac: float = <span class="nu">0.3</span>,
+    test_frac: float = <span class="nu">0.2</span>,
     test_ids: list[str] | <span class="kw">None</span> = <span class="kw">None</span>,
     gallery_frac: float = <span class="nu">0.5</span>,
     val_frac: float = <span class="nu">0.1</span>,
@@ -2064,7 +2043,7 @@ body:not(.show-index) #index{display:none}
 <!-- ============ EJERCICIO 1 ============ -->
 <section class="slide" data-sec="Sesión 2 · El ejercicio" data-title="Qué tienen que implementar">
   <div class="head">
-    <p class="eyebrow">El ejercicio · 1 de 4</p>
+    <p class="eyebrow">El ejercicio · 1 de 5</p>
     <h2>Tres funciones y un dataset</h2>
   </div>
   <div class="fill">
@@ -2101,23 +2080,23 @@ body:not(.show-index) #index{display:none}
 <!-- ============ EJERCICIO 2 ============ -->
 <section class="slide" data-sec="Sesión 2 · El ejercicio" data-title="Datasets sugeridos">
   <div class="head">
-    <p class="eyebrow">El ejercicio · 2 de 4</p>
+    <p class="eyebrow">El ejercicio · 2 de 5</p>
     <h2>El común, y uno a su elección</h2>
   </div>
   <div class="fill">
-    <table>
-      <thead><tr><th style="width:5%"></th><th style="width:19%">Dataset</th><th style="width:50%">Cómo se parte en open-set</th><th>Peso</th></tr></thead>
+    <table style="font-size:14.5px">
+      <thead><tr><th style="width:19%">Dataset</th><th style="width:33%">Qué es</th><th style="width:31%">Cómo se parte en open-set</th><th>Peso</th></tr></thead>
       <tbody>
-        <tr><td class="k num-col">1</td><td class="k">Sintético común <span class="tag" style="margin-left:6px">obligatorio</span></td><td><code>make_synthetic.py</code> sin argumentos. Idéntico para todos.</td><td>Se genera en segundos.</td></tr>
-        <tr><td class="k num-col">2</td><td class="k">Omniglot</td><td>Se reservan alfabetos completos para evaluar.</td><td>Muy ligero.</td></tr>
-        <tr><td class="k num-col">3</td><td class="k">MNIST</td><td>0–7 para entrenar, 8–9 para evaluar. Los píxeles ya dan R@1 0.97.</td><td>Corre en CPU.</td></tr>
-        <tr><td class="k num-col">4</td><td class="k">Fashion-MNIST</td><td>Unas prendas para entrenar, otras para evaluar.</td><td>Corre en CPU.</td></tr>
-        <tr><td class="k num-col">5</td><td class="k">CIFAR-100</td><td>80 clases para entrenar, 20 para evaluar.</td><td>32×32. Ligero.</td></tr>
-        <tr><td class="k num-col">6</td><td class="k">CUB-200-2011</td><td>Aves 1–100 para entrenar, 101–200 para evaluar.</td><td>Pide GPU.</td></tr>
+        <tr><td class="k">Sintético común <span class="tag" style="margin-left:6px">obligatorio</span></td><td>Glifos al azar de 2 a 4 trazos: 200 identidades × 20 dibujos, cada uno rotado, escalado y con temblor.</td><td><code>make_synthetic.py</code> sin argumentos. Idéntico para todos.</td><td>Se genera en segundos.</td></tr>
+        <tr><td class="k">Omniglot</td><td>1623 caracteres escritos a mano de 50 alfabetos; cada uno lo dibujaron 20 personas.</td><td>Se reservan alfabetos completos para evaluar.</td><td>Muy ligero.</td></tr>
+        <tr><td class="k">MNIST</td><td>Dígitos del 0 al 9 escritos a mano, 28×28 en gris.</td><td>0–7 para entrenar, 8–9 para evaluar. Los píxeles ya dan R@1 0.97.</td><td>Corre en CPU.</td></tr>
+        <tr><td class="k">Fashion-MNIST</td><td>Fotos de 10 tipos de prenda de Zalando (camisas, tenis, bolsas…), 28×28 en gris.</td><td>Unas prendas para entrenar, otras para evaluar.</td><td>Corre en CPU.</td></tr>
+        <tr><td class="k">CIFAR-100</td><td>Fotos en color de 100 tipos de objeto: animales, vehículos, plantas, muebles.</td><td>80 clases para entrenar, 20 para evaluar.</td><td>32×32. Ligero.</td></tr>
+        <tr><td class="k">CUB-200-2011</td><td>~11 800 fotos de 200 especies de aves; distinguirlas es difícil hasta para personas.</td><td>Aves 1–100 para entrenar, 101–200 para evaluar.</td><td>Pide GPU.</td></tr>
       </tbody>
     </table>
-    <div class="card flat" style="margin-top:20px">
-      <p class="body" style="max-width:none"><strong>Pueden traer otro</strong> —incluso un sintético propio, con otros argumentos— con una condición: que se pueda definir un split por identidad sin fuga. Si no logran explicar cuál es la identidad en su dataset, ése no es el dataset.</p>
+    <div class="card flat" style="margin-top:14px">
+      <p class="small" style="max-width:none;color:var(--ink-soft)"><strong>Pueden traer otro</strong> —incluso un sintético propio, con otros argumentos— con una condición: que se pueda definir un split por identidad sin fuga. Si no logran explicar cuál es la identidad en su dataset, ése no es el dataset.</p>
     </div>
   </div>
   <div class="notes">MNIST cuenta como segundo dataset, pero no sirve para comparar: el vecino más cercano en píxeles crudos da R@1 0.976, más que un modelo entrenado (0.960). Vale contarlo: es la mejor justificación de por qué la columna común es el sintético. Si un equipo lo elige, exígele que explique qué aporta su modelo sobre los píxeles. Y empuja el sintético propio con los equipos fuertes: controlar la variación permite ablaciones limpias que con datos reales son imposibles.</div>
@@ -2126,7 +2105,7 @@ body:not(.show-index) #index{display:none}
 <!-- ============ EJERCICIO 3 ============ -->
 <section class="slide" data-sec="Sesión 2 · El ejercicio" data-title="Puntos extra">
   <div class="head">
-    <p class="eyebrow">El ejercicio · 3 de 4</p>
+    <p class="eyebrow">El ejercicio · 3 de 5</p>
     <h2>Puntos extra · máximo 2 por equipo</h2>
   </div>
   <div class="fill">
@@ -2138,9 +2117,8 @@ body:not(.show-index) #index{display:none}
         <tr><td class="k">CosFace</td><td>Baja</td><td>Ambas curvas y una lectura de si la diferencia es real o ruido entre corridas.</td></tr>
         <tr><td class="k">Sampler balanceado por clase</td><td>Media</td><td>Un dataset desbalanceado a propósito, con y sin sampler.</td></tr>
         <tr><td class="k">Fine-tuning por capas</td><td>Media</td><td>Backbone congelado vs. últimas capas vs. todo. Incluyan el tiempo de entrenamiento.</td></tr>
-        <tr><td class="k">Ablación del head y la dimensión</td><td>Baja</td><td>Al menos tres configuraciones. Reporten también las que empeoraron.</td></tr>
-        <tr><td class="k">Baseline DINOv2 congelado</td><td>Baja</td><td>Sin entrenar nada. Si le gana a su modelo, eso <em>también</em> es un resultado.</td></tr>
-        <tr><td class="k">Índice FAISS o HNSW</td><td>Baja</td><td>Latencia y recall del índice contra fuerza bruta.</td></tr>
+        <tr><td class="k">Ablación del head y la dimensión</td><td>Baja</td><td>Lo que probaron y qué pasó, incluido lo que empeoró. Es válido concluir que ayuda poco.</td></tr>
+        <tr><td class="k">Baseline DINOv2 congelado</td><td>Baja</td><td>DINOv2 es un modelo de Meta preentrenado sin etiquetas sobre millones de fotos. Úsenlo tal cual como embedding, sin entrenar nada, con el mismo <code>evaluate.py</code>. Si le gana a su modelo, eso <em>también</em> es un resultado.</td></tr>
       </tbody>
     </table>
     <p class="small" style="margin-top:20px;text-align:center">Cuentan <strong>dos como máximo</strong>. Preferimos dos bien explicados que seis mencionados de pasada.</p>
@@ -2150,7 +2128,7 @@ body:not(.show-index) #index{display:none}
 <!-- ============ EJERCICIO 4 ============ -->
 <section class="slide" data-sec="Sesión 2 · El ejercicio" data-title="Entregables y calificación">
   <div class="head">
-    <p class="eyebrow">El ejercicio · 4 de 4</p>
+    <p class="eyebrow">El ejercicio · 4 de 5</p>
     <h2>Qué entregan y cómo se califica</h2>
   </div>
   <div class="fill">
@@ -2187,6 +2165,30 @@ body:not(.show-index) #index{display:none}
     </div>
   </div>
   <div class="notes">Dilo explícitamente: no es una competencia de recall. Un equipo con un dataset difícil y buen análisis va a sacar más que uno con un dataset fácil y suerte.</div>
+</section>
+
+<!-- ============ FORMATO DE LA PRESENTACION ============ -->
+<section class="slide" data-sec="Sesión 2 · El ejercicio" data-title="Qué queremos en 20 minutos">
+  <div class="head">
+    <p class="eyebrow">El ejercicio · 5 de 5</p>
+    <h2>Qué queremos oír en 20 minutos</h2>
+  </div>
+  <div class="fill">
+    <table>
+      <thead><tr><th style="width:11%">Tiempo</th><th style="width:26%">Bloque</th><th>Lo que de verdad nos interesa</th></tr></thead>
+      <tbody>
+        <tr><td class="k num-col">4 min</td><td class="k">Su dataset</td><td>Qué es una identidad ahí, cuántas hay, cuántas imágenes por identidad, y qué encontraron al mirarlo de cerca.</td></tr>
+        <tr><td class="k num-col">4 min</td><td class="k">Sus decisiones</td><td>El split, las augmentations, el backbone. <strong>Por qué</strong> cada una, no solo cuál.</td></tr>
+        <tr><td class="k num-col">5 min</td><td class="k">Resultados</td><td>El sintético común y su dataset, cada uno contra su línea base de píxeles crudos. Curvas de entrenamiento incluidas.</td></tr>
+        <tr><td class="k num-col">4 min</td><td class="k">Qué falló</td><td>El bloque más valioso. Qué probaron que no funcionó y qué creen que pasó.</td></tr>
+        <tr><td class="k num-col">3 min</td><td class="k">Preguntas</td><td>Del grupo y nuestras.</td></tr>
+      </tbody>
+    </table>
+    <div class="cols c2" style="margin-top:22px">
+      <div class="card flat"><p class="small" style="color:var(--ink-soft)"><strong>No hace falta introducción teórica.</strong> Todos vimos la sesión 1. Empiecen directo en su dataset.</p></div>
+      <div class="card flat"><p class="small" style="color:var(--ink-soft)"><strong>Pocas láminas, muchas imágenes.</strong> Enséñennos ejemplos reales de sus datos y de sus errores: los vecinos más cercanos que salieron mal dicen más que cualquier tabla.</p></div>
+    </div>
+  </div>
 </section>
 
 <!-- ============ ARRANQUE ============ -->
@@ -2274,33 +2276,35 @@ python scripts/make_synthetic.py</pre>
     <h2>Todos los equipos en una tabla</h2>
   </div>
   <div class="fill">
-    <table>
+    <p class="small" style="color:var(--ink-soft);margin-bottom:10px">Se llena en clase, en una hoja de cálculo: una fila por equipo y dataset. Todo sale de la salida de <code>run_train.py</code> y de <code>baseline_pixels.py</code>.</p>
+    <table style="font-size:14px">
       <thead><tr>
-        <th style="width:12%">Equipo</th><th style="width:15%">Dataset propio</th>
-        <th style="width:11%">Backbone</th><th style="width:7%">Dim</th>
-        <th style="width:11%">R@1 común</th><th style="width:11%">R@1 propio</th>
-        <th style="width:13%">Píxeles propio</th><th>Extras</th>
+        <th style="width:9%">Equipo</th><th style="width:13%">Dataset</th>
+        <th style="width:11%">Identidades<br>train / prueba</th><th style="width:9%">Imágenes</th><th style="width:9%">Imágenes<br>por id</th>
+        <th style="width:13%">Backbone · dim</th>
+        <th style="width:7%">R@1</th><th style="width:7%">mAP</th><th style="width:9%">TAR@FAR<br>10⁻²</th><th>R@1<br>píxeles</th>
       </tr></thead>
       <tbody>
-        <tr><td class="k" style="color:var(--ink-faint)">Píxeles crudos</td><td style="color:var(--ink-faint)">—</td><td style="color:var(--ink-faint)">sin modelo</td><td style="color:var(--ink-faint)">—</td><td class="num-col" style="color:var(--ink-faint)">≈ 0.69</td><td colspan="3" style="color:var(--ink-faint)">el piso: un modelo que no lo supera no aprendió nada</td></tr>
-        <tr><td class="k">1</td><td colspan="7" style="color:var(--ink-faint)">se llena en clase</td></tr>
-        <tr><td class="k">2</td><td colspan="7" style="color:var(--ink-faint)">&nbsp;</td></tr>
-        <tr><td class="k">3</td><td colspan="7" style="color:var(--ink-faint)">&nbsp;</td></tr>
-        <tr><td class="k">4</td><td colspan="7" style="color:var(--ink-faint)">&nbsp;</td></tr>
+        <tr style="color:var(--ink-faint)"><td class="k" style="color:var(--ink-faint)">Referencia</td><td>Sintético común</td><td class="num-col">160 / 40</td><td class="num-col">4 000</td><td class="num-col">20</td><td>sin modelo</td><td>—</td><td>—</td><td>—</td><td class="num-col">0.717</td></tr>
+        <tr><td class="k">1</td><td>Sintético común</td><td colspan="8" style="color:var(--ink-faint)">&nbsp;</td></tr>
+        <tr><td class="k">1</td><td>Propio: …</td><td colspan="8" style="color:var(--ink-faint)">&nbsp;</td></tr>
+        <tr><td class="k">2</td><td>Sintético común</td><td colspan="8" style="color:var(--ink-faint)">&nbsp;</td></tr>
+        <tr><td class="k">2</td><td>Propio: …</td><td colspan="8" style="color:var(--ink-faint)">&nbsp;</td></tr>
+        <tr><td class="k" style="color:var(--ink-faint)">…</td><td colspan="9" style="color:var(--ink-faint)">&nbsp;</td></tr>
       </tbody>
     </table>
-    <div class="cols c2" style="margin-top:24px">
+    <div class="cols c2" style="margin-top:18px">
       <div class="card">
-        <h3>La columna que compara</h3>
-        <p class="small" style="color:var(--ink-soft)"><strong>R@1 en el sintético común</strong> es la única cifra comparable entre equipos: mismos datos, mismo protocolo, misma evaluación. Si a alguien le sale cerca de los píxeles (≈ 0.69), el problema está en su código, no en sus datos.</p>
+        <h3>Las filas que comparan</h3>
+        <p class="small" style="color:var(--ink-soft)">Las del <strong>sintético común</strong>: mismos datos, mismo protocolo, misma evaluación. Si a alguien le sale cerca de los píxeles (≈ 0.72), el problema está en su código, no en sus datos.</p>
       </div>
       <div class="card">
-        <h3>La columna que no compara</h3>
-        <p class="small" style="color:var(--ink-soft)"><strong>R@1 en su dataset</strong> no se puede comparar entre equipos: distinto número de identidades, distinta dificultad, distinto tamaño de galería. Sirve para hablar de <em>por qué</em>, no de quién ganó, y se lee contra su columna de píxeles.</p>
+        <h3>Las filas que no comparan</h3>
+        <p class="small" style="color:var(--ink-soft)">Las de <strong>su dataset</strong>: distinto número de identidades, de fotos por identidad y de tamaño de galería. Por eso van esas columnas. Sirven para hablar de <em>por qué</em>, no de quién ganó, y se leen contra su columna de píxeles.</p>
       </div>
     </div>
   </div>
-  <div class="notes">Llena esta tabla antes de clase con los repos que suban la noche anterior. Proyectarla completa desde el arranque del bloque cambia por completo la conversación.</div>
+  <div class="notes">Prepara la hoja antes de clase con estas columnas y la fila de referencia; cada equipo llena sus dos filas al terminar de presentar. Proyectarla y verla crecer cambia por completo la conversación de la comparación cruzada. Los extras de cada equipo van en una columna más de la hoja, si cabe.</div>
 </section>
 
 <!-- ============ QUE BUSCAMOS ============ -->
@@ -2347,6 +2351,10 @@ python scripts/make_synthetic.py</pre>
           <p class="small" style="color:var(--ink-soft)">Meter el modelo en un teléfono o en una cámara: embeddings de 64 dimensiones en int8, con una caída de recall que hay que medir, no suponer.</p>
         </div>
       </div>
+    </div>
+    <div class="card" style="margin-top:16px">
+      <h3>Bases de datos vectoriales</h3>
+      <p class="small" style="color:var(--ink-soft)">Con millones de embeddings ya no se compara contra todos: pgvector (dentro de Postgres), Qdrant, Milvus o Elasticsearch guardan los vectores con un índice aproximado, casi siempre HNSW, y responden en milisegundos. El índice tiene su propio recall, y al cambiar de modelo hay que re-indexar todo. Hasta ~100 000 vectores, una multiplicación de matrices basta.</p>
     </div>
     <p class="body" style="margin:24px auto 0;text-align:center;max-width:76ch">Todo lo anterior se apoya en lo mismo que vimos: <strong>un vector normalizado, un coseno y un umbral que alguien tiene que elegir.</strong></p>
   </div>

@@ -136,7 +136,6 @@ Máximo 2, uno por cada cosa:
 - Fine-tuning por capas
 - Ablación del head y de la dimensión del embedding
 - Baseline DINOv2 congelado, sin entrenar nada
-- Índice FAISS o HNSW, con latencia y recall contra fuerza bruta
 
 ## Entregables
 

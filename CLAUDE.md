@@ -15,7 +15,7 @@ reconocimiento facial, búsqueda por similitud, deduplicación.
 
 | Sesión | Contenido |
 |---|---|
-| 1 · Teoría | Recap de redes (0:15), el problema open-set (0:20), arquitectura (0:20), receso (0:05), pérdidas (0:40), evaluación (0:20), producción (0:15) |
+| 1 · Teoría | Recap de redes (0:15), el problema open-set (0:20), arquitectura (0:20), receso (0:05), pérdidas (0:40), evaluación (0:35, incluye dónde falla en producción) |
 | 2 · Implementación | Recap de torch (0:20), recorrido del código (0:40), receso (0:05), los datos (0:30), el ejercicio (0:15), arranque en vivo (0:10) |
 | 3 · Presentaciones | 4 equipos × 20 min (1:20), receso (0:05), comparación cruzada (0:20), cierre (0:15) |
 
@@ -107,7 +107,10 @@ data/<dataset>/<id>/<imagen>.jpg
 El nombre de la carpeta es la identidad. No hace falta CSV. Distinción que se
 repite todo el curso: **"perro" es una clase, "Firulais" es una identidad.**
 
-El split reparte **identidades**, no imágenes. Ninguna identidad puede estar en
+El split reparte **identidades**, no imágenes: `test_frac` (0.2) de ellas van a
+prueba (decidido el 2026-10-12; antes 0.3). Más que eso le quita identidades al
+entrenamiento; mucho menos deja una galería tan chica que el R@1 sale fácil y
+ruidoso. Los benchmarks de metric learning parten 50/50. Ninguna identidad puede estar en
 train y en test a la vez. Hay un test que falla si
 `set(train_ids) & set(test_ids)` no está vacío.
 
@@ -148,7 +151,7 @@ así que el número de un equipo no dice nada de su modelo.
 |---|---|---|
 | MNIST 0–7 / 8–9 | 0.976 | 0.960 |
 | MNIST 0–4 / 5–9 | 0.956 | 0.900 |
-| Sintético común | 0.688 | 0.942 |
+| Sintético común (`test_frac` 0.2) | 0.717 | 0.960 |
 
 MNIST sí puede ser su segundo dataset (decidido el 2026-09-10), pero no la columna
 comparable. Si lo eligen, tienen que explicar qué aporta su modelo sobre los píxeles.
@@ -156,13 +159,16 @@ comparable. Si lo eligen, tienen que explicar qué aporta su modelo sobre los p�
 **Línea base de píxeles, obligatoria** (decidido el 2026-09-10):
 `baseline_pixels.py` evalúa el vecino más cercano en píxeles crudos con el mismo
 split y la misma evaluación. Cada equipo la reporta para sus dos datasets. En la
-tabla de la sesión 3 es una fila de referencia (≈ 0.69 de R@1 en el sintético
-común) y una columna para el dataset propio.
+tabla de la sesión 3 es una fila de referencia (≈ 0.72 de R@1 en el sintético
+común) y una columna en cada fila. Esa tabla se llena en clase en una hoja de
+cálculo, una fila por equipo y dataset, con los datos del dataset (identidades,
+imágenes, imágenes por id) además de las métricas.
 
 ### Backbones
 
 `small_cnn` (28×28 en CPU), `resnet18` preentrenada, `mobilenet_v3_small`. El
-head base se da funcionando; ampliarlo a 3–4 capas es extra, con ablación.
+head base se da funcionando; ampliarlo a 3–4 capas es extra: reportan lo que
+probaron, sin mínimo de configuraciones (casi siempre ayuda poco).
 
 Nadie tiene GPU institucional. Se asume que al menos una persona por equipo
 tiene una Mac con MPS o una PC gamer. Todo debe correr en CPU con pocas clases.
@@ -172,7 +178,8 @@ tiene una Mac con MPS o una PC gamer. Todo debe correr en CPU con pocas clases.
 50% resultado técnico + 50% presentación. Un modelo con malos números y buen
 análisis saca ~8; buenos números sin explicación, no. Máximo **2 puntos extra**,
 uno por cosa (triplet, ArcFace sin `acos`, CosFace, sampler balanceado, fine-tuning por capas,
-ablación de head/dimensión, baseline DINOv2 congelado, índice FAISS/HNSW).
+ablación de head/dimensión, baseline DINOv2 congelado). El índice FAISS/HNSW
+salió (2026-10-12): con galerías de cientos de vectores no hay nada que acelerar.
 
 ## Convenciones de código
 
