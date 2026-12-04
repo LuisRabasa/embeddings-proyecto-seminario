@@ -160,3 +160,21 @@ criterio, no el recall.
 
 Código bajo MIT ([LICENSE](LICENSE)). Material didáctico bajo CC BY-NC-ND 4.0
 ([LICENSE-MATERIAL.md](LICENSE-MATERIAL.md)).
+
+## Dataset seleccionado por el equipo
+
+### Carvana Image Masking (PNG)
+
+- **Fuente:** Kaggle.
+- **Autor de la publicación:** ipythonx.
+- **Enlace:** https://www.kaggle.com/datasets/ipythonx/carvana-image-masking-png
+- **Identidad propuesta:** identificador único de cada automóvil.
+- **Objetivo:** generar embeddings visuales que permitan identificar un mismo automóvil a partir de imágenes tomadas desde diferentes ángulos.
+
+### Descarga y preparación
+
+Cada integrante deberá descargar el dataset desde Kaggle y almacenarlo localmente en la carpeta `data/`.
+
+Los datos originales y procesados no se versionarán en GitHub.
+
+Se desarrollará un script de conversión para organizar las imágenes en carpetas por identidad, siguiendo la estructura establecida por el profesor.
