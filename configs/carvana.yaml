@@ -1,0 +1,23 @@
+data_root: data/carvana
+test_frac: 0.2
+gallery_frac: 0.5
+val_frac: 0.1
+min_images: 2
+image_size: 128
+grayscale: false
+
+backbone: resnet18
+pretrained: true
+embedding_dim: 128
+
+arcface_s: 30.0
+arcface_m: 0.4
+
+epochs: 1
+batch_size: 32
+lr: 0.001
+weight_decay: 0.0005
+num_workers: 0
+seed: 0
+device: cpu
+out_dir: runs/carvana
