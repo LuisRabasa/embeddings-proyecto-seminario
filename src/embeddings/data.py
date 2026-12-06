@@ -18,12 +18,15 @@ Formato esperado en disco, una carpeta por identidad:
 El nombre de la carpeta ES la identidad. No hace falta ningún CSV.
 """
 
+import random
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Callable
 
 import torch
+from PIL import Image
 from torch.utils.data import Dataset
+from torchvision import transforms
 
 # (ruta de la imagen, nombre de su identidad)
 Item = tuple[Path, str]
@@ -86,9 +89,160 @@ def make_open_set_split(
 
     Devuelve un `Split` con cuatro listas de `(ruta, identidad)`.
     """
-    raise NotImplementedError(
-        "make_open_set_split: esta función la implementan ustedes. "
-        "Lean su docstring y la sección «Qué implementan» del README."
+
+    # crear un generador aleatorio reproducible
+    root = Path(root)
+    rng = random.Random(seed)
+
+    # validar los parámetros de entrada
+    if not root.is_dir():
+        raise ValueError(f"la carpeta del dataset no existe: {root}")
+
+    if min_images < 2:
+        raise ValueError(
+            "se requieren al menos dos imágenes por identidad"
+        )
+
+    if not all(
+        0 <= frac <= 1
+        for frac in (test_frac, gallery_frac, val_frac)
+    ):
+        raise ValueError(
+            "las fracciones deben estar entre cero y uno"
+        )
+
+    # almacenar las rutas de las imágenes por identidad
+    images_by_identity = {}
+
+    for folder in sorted(root.iterdir()):
+        if not folder.is_dir():
+            continue
+
+        # conservar únicamente archivos con extensiones de imagen válidas
+        images = sorted(
+            path
+            for path in folder.iterdir()
+            if path.is_file()
+            and path.suffix.lower() in IMAGE_EXTENSIONS
+        )
+
+        # descartar identidades con un número insuficiente de imágenes
+        if len(images) >= min_images:
+            images_by_identity[folder.name] = images
+
+    identities = sorted(images_by_identity)
+
+    if not identities:
+        raise ValueError("no se encontraron identidades válidas")
+
+    # seleccionar las identidades destinadas a prueba
+    if test_ids is not None:
+
+        # convertir las etiquetas a texto para compararlas con las carpetas
+        test_identities = {
+            str(identity) for identity in test_ids
+        }
+
+        missing = test_identities - set(identities)
+
+        if missing:
+            raise ValueError(
+                f"identidades de prueba no disponibles: {sorted(missing)}"
+            )
+
+    else:
+
+        # barajar las identidades antes de realizar la división
+        shuffled_identities = identities.copy()
+        rng.shuffle(shuffled_identities)
+
+        n_test = round(len(identities) * test_frac)
+
+        # garantizar identidades en ambos conjuntos cuando se solicita una división
+        if 0 < test_frac < 1:
+            if len(identities) < 2:
+                raise ValueError(
+                    "se requieren al menos dos identidades para el split"
+                )
+
+            n_test = max(
+                1,
+                min(n_test, len(identities) - 1)
+            )
+
+        test_identities = set(shuffled_identities[:n_test])
+
+    # asignar las identidades restantes al entrenamiento
+    train_identities = [
+        identity
+        for identity in identities
+        if identity not in test_identities
+    ]
+
+    # inicializar los cuatro conjuntos de datos
+    train = []
+    val = []
+    gallery = []
+    query = []
+
+    # repartir las imágenes de prueba entre galería y consultas
+    for identity in sorted(test_identities):
+
+        images = images_by_identity[identity].copy()
+        rng.shuffle(images)
+
+        n_gallery = round(len(images) * gallery_frac)
+
+        # dejar al menos una imagen en galería y otra en consultas
+        n_gallery = max(
+            1,
+            min(n_gallery, len(images) - 1)
+        )
+
+        gallery.extend(
+            (path, identity)
+            for path in images[:n_gallery]
+        )
+
+        query.extend(
+            (path, identity)
+            for path in images[n_gallery:]
+        )
+
+    # construir la validación después de terminar el conjunto de prueba
+    for identity in train_identities:
+
+        images = images_by_identity[identity].copy()
+        rng.shuffle(images)
+
+        n_val = 0
+
+        # reservar imágenes para validación sin dejar menos de dos en entrenamiento
+        if val_frac > 0 and len(images) >= 3:
+
+            n_val = round(len(images) * val_frac)
+
+            n_val = max(
+                1,
+                min(n_val, len(images) - 2)
+            )
+
+        val.extend(
+            (path, identity)
+            for path in images[:n_val]
+        )
+
+        train.extend(
+            (path, identity)
+            for path in images[n_val:]
+        )
+
+    # devolver los conjuntos manteniendo separadas las identidades de prueba
+    return Split(
+        train=train,
+        val=val,
+        gallery=gallery,
+        query=query,
     )
 
 
@@ -119,16 +273,67 @@ class IdentityImageDataset(Dataset):
         transform: Callable,
         grayscale: bool = True,
     ):
-        raise NotImplementedError(
-            "IdentityImageDataset: esta clase la implementan ustedes. "
-            "Lean su docstring y la sección «Qué implementan» del README."
-        )
+
+        super().__init__()
+
+        # almacenar las observaciones y la configuración del dataset
+        self.items = list(items)
+        self.transform = transform
+        self.grayscale = grayscale
+
+        # conservar las rutas y las identidades en su orden original
+        self.paths = [
+            str(path)
+            for path, identity in self.items
+        ]
+
+        self.identities = [
+            identity
+            for path, identity in self.items
+        ]
+
+        # obtener las identidades únicas en orden alfabético
+        unique_identities = sorted(set(self.identities))
+
+        self.num_classes = len(unique_identities)
+
+        # asignar una etiqueta numérica consecutiva a cada identidad
+        self.class_to_idx = {
+            identity: index
+            for index, identity in enumerate(unique_identities)
+        }
+
+        # almacenar las etiquetas correspondientes a cada imagen
+        self.labels = [
+            self.class_to_idx[identity]
+            for identity in self.identities
+        ]
 
     def __len__(self) -> int:
-        raise NotImplementedError
+
+        # devolver el número de imágenes del dataset
+        return len(self.items)
 
     def __getitem__(self, i: int) -> tuple[torch.Tensor, int]:
-        raise NotImplementedError
+
+        # recuperar la ruta y la etiqueta de la observación solicitada
+        path, identity = self.items[i]
+        label = self.class_to_idx[identity]
+
+        # seleccionar el modo de color de acuerdo con la configuración
+        mode = "L" if self.grayscale else "RGB"
+
+        # cargar únicamente la imagen solicitada y aplicar las transformaciones
+        with Image.open(path) as image:
+            image = image.convert(mode)
+            tensor = self.transform(image)
+
+        return tensor, label
+
+
+# asegurar tres canales de color cuando la transformación se utiliza directamente
+def _convert_rgb(image: Image.Image) -> Image.Image:
+    return image.convert("RGB")
 
 
 def build_transforms(
@@ -151,7 +356,58 @@ def build_transforms(
     conviene normalizar con la media y la desviación estándar de ImageNet:
     `mean=[0.485, 0.456, 0.406]`, `std=[0.229, 0.224, 0.225]`.
     """
-    raise NotImplementedError(
-        "build_transforms: esta función la implementan ustedes. "
-        "Lean su docstring y la sección «Qué implementan» del README."
+
+    # validar el tamaño solicitado para las imágenes
+    if image_size <= 0:
+        raise ValueError("el tamaño de la imagen debe ser positivo")
+
+    # garantizar el número de canales esperado
+    if grayscale:
+        color_transform = transforms.Grayscale(
+            num_output_channels=1
+        )
+    else:
+        color_transform = transforms.Lambda(_convert_rgb)
+
+    # definir el redimensionamiento común a todos los conjuntos
+    resize = transforms.Resize(
+        (image_size, image_size),
+        interpolation=transforms.InterpolationMode.BILINEAR,
     )
+
+    # aplicar modificaciones moderadas que preserven la identidad
+    train_operations = [
+        color_transform,
+        resize,
+        transforms.RandomAffine(
+            degrees=8,
+            translate=(0.05, 0.05),
+            scale=(0.95, 1.05),
+            interpolation=transforms.InterpolationMode.BILINEAR,
+        ),
+        transforms.ToTensor(),
+    ]
+
+    # utilizar únicamente transformaciones deterministas en evaluación
+    eval_operations = [
+        color_transform,
+        resize,
+        transforms.ToTensor(),
+    ]
+
+    # normalizar las imágenes en color con las estadísticas de imagenet
+    if not grayscale:
+
+        normalize = transforms.Normalize(
+            mean=[0.485, 0.456, 0.406],
+            std=[0.229, 0.224, 0.225],
+        )
+
+        train_operations.append(normalize)
+        eval_operations.append(normalize)
+
+    # construir los pipelines de transformación
+    train_transform = transforms.Compose(train_operations)
+    eval_transform = transforms.Compose(eval_operations)
+
+    return train_transform, eval_transform
