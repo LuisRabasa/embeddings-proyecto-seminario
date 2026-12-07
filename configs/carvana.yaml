@@ -1,0 +1,28 @@
+# Dataset Carvana: reconocimiento de identidades de automóviles.
+# Cada automóvil representa una identidad y cada perspectiva una observación.
+
+# Datos
+data_root: data/carvana
+test_frac: 0.2
+gallery_frac: 0.5
+val_frac: 0.1
+min_images: 2
+image_size: 96
+grayscale: false
+
+# Modelo
+backbone: small_cnn
+embedding_dim: 64
+
+# Pérdida ArcFace
+arcface_s: 30.0
+arcface_m: 0.4
+
+# Entrenamiento
+epochs: 10
+batch_size: 16
+lr: 0.001
+weight_decay: 0.0005
+num_workers: 0
+seed: 0
+device: cpu
