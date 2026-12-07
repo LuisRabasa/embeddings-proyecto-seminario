@@ -1,0 +1,15 @@
+query_index,query_path,query_identity,top1_path,top1_identity,top1_similarity,first_correct_rank,correct_at_1,correct_at_5
+19,data/synthetic/id_00009/004.png,id_00009,data/synthetic/id_00017/003.png,id_00017,0.4643761217594147,4,False,True
+80,data/synthetic/id_00039/016.png,id_00039,data/synthetic/id_00094/006.png,id_00094,0.7202820181846619,3,False,True
+85,data/synthetic/id_00039/009.png,id_00039,data/synthetic/id_00106/016.png,id_00106,0.7784799337387085,2,False,True
+132,data/synthetic/id_00070/007.png,id_00070,data/synthetic/id_00187/018.png,id_00187,0.5112526416778564,3,False,True
+135,data/synthetic/id_00070/015.png,id_00070,data/synthetic/id_00187/003.png,id_00187,0.5577986836433411,3,False,True
+139,data/synthetic/id_00070/004.png,id_00070,data/synthetic/id_00097/011.png,id_00097,0.5876510143280029,2,False,True
+178,data/synthetic/id_00094/005.png,id_00094,data/synthetic/id_00039/000.png,id_00039,0.6280249357223511,2,False,True
+205,data/synthetic/id_00106/018.png,id_00106,data/synthetic/id_00144/013.png,id_00144,0.6222137808799744,2,False,True
+225,data/synthetic/id_00110/015.png,id_00110,data/synthetic/id_00193/017.png,id_00193,0.5210133194923401,5,False,True
+249,data/synthetic/id_00117/014.png,id_00117,data/synthetic/id_00013/018.png,id_00013,0.5004885792732239,2,False,True
+263,data/synthetic/id_00134/006.png,id_00134,data/synthetic/id_00109/004.png,id_00109,0.6605502963066101,3,False,True
+278,data/synthetic/id_00138/001.png,id_00138,data/synthetic/id_00147/011.png,id_00147,0.7411945462226868,5,False,True
+280,data/synthetic/id_00142/008.png,id_00142,data/synthetic/id_00032/001.png,id_00032,0.4713347554206848,3,False,True
+314,data/synthetic/id_00153/004.png,id_00153,data/synthetic/id_00051/008.png,id_00051,0.7185475826263428,2,False,True
