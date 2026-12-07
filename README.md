@@ -2,6 +2,76 @@
 
 Curso de embeddings, Maestría en Ciencia de Datos, ITAM.
 
+## Proyecto final: recuperación de imágenes mediante embeddings
+
+El proyecto evalúa el aprendizaje de representaciones
+para recuperar imágenes de identidades no observadas
+durante el entrenamiento, utilizando una arquitectura
+convolucional y la función de pérdida ArcFace.
+
+### Datasets utilizados
+
+- **Synthetic:** 200 identidades y 4000 imágenes de figuras sintéticas.
+- **Carvana:** 318 identidades de automóviles y 5088 fotografías.
+
+En ambos experimentos se utilizó un protocolo open-set,
+embeddings de 64 dimensiones y entrenamiento en CPU.
+
+### Resultados principales
+
+| Dataset | Método | Recall@1 | Recall@5 | mAP | TAR@FAR=1e-2 |
+|---|---|---:|---:|---:|---:|
+| Synthetic | Píxeles crudos | 76.5% | 93.3% | 39.7% | 27.7% |
+| Synthetic | Embeddings | 96.5% | 100% | 80.9% | 75.6% |
+| Carvana | Píxeles crudos | 64.8% | 94.1% | 45.9% | 37.4% |
+| Carvana | Embeddings | 99.2% | 100% | 94.3% | 95.5% |
+
+![Comparación de resultados](results/figures/metrics_comparison.png)
+
+Los embeddings aprendidos superaron a la línea base
+en todas las métricas evaluadas.
+
+El análisis cualitativo identificó 14 errores de
+recuperación en primera posición para Synthetic y
+cuatro para Carvana. En este último dataset, todos
+los errores se concentraron en un único par de
+automóviles visualmente similares.
+
+### Documentación experimental
+
+La documentación detallada se encuentra en
+[results/README.md](results/README.md), incluyendo:
+
+- Protocolo experimental y configuración de los modelos.
+- Comparación contra la línea base.
+- Curvas de entrenamiento.
+- Consultas exitosas y análisis de errores.
+- Limitaciones y conclusiones.
+- Instrucciones de reproducción.
+
+### Validación técnica
+
+Las 30 pruebas unitarias originales fueron superadas.
+Se conservó intacta la implementación oficial de
+evaluación proporcionada por el profesor.
+
+### Dependencias adicionales
+
+Para ejecutar los scripts de análisis y visualización:
+
+    pip install -e ".[analysis]"
+
+Para regenerar las gráficas cuantitativas:
+
+    python scripts/plot_results.py
+
+Las instrucciones originales del ejercicio se
+conservan a continuación.
+
+---
+
+
+
 Casi todo el código ya está hecho. Lo que falta es lo que toca los datos, y ahí
 es donde se gana el ejercicio.
 
