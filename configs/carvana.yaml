@@ -1,0 +1,25 @@
+# Segundo dataset del equipo: 318 autos × 16 vistas (una vuelta completa).
+# Se genera con `export_carvana.py`, que ya deja las fotos a 384×256.
+data_root: data/carvana
+test_frac: 0.2
+gallery_frac: 0.5
+val_frac: 0.1
+min_images: 2
+# el tamaño con el que se preentrenó resnet18 en ImageNet
+image_size: 224
+# el color es parte de la identidad de un auto
+grayscale: false
+
+backbone: resnet18
+pretrained: true
+embedding_dim: 128
+
+arcface_s: 30.0
+arcface_m: 0.4
+
+epochs: 10
+batch_size: 32
+lr: 0.001
+weight_decay: 0.0005
+num_workers: 2
+seed: 0
