@@ -1,0 +1,9 @@
+dataset,metric,baseline,embeddings,improvement_pp
+synthetic,recall@1,0.765000,0.965000,19.999997
+synthetic,recall@5,0.933000,1.000000,6.700000
+synthetic,mAP,0.397000,0.808845,41.184534
+synthetic,tar@far=1e-2,0.277000,0.755556,47.855557
+carvana,recall@1,0.648000,0.992188,34.418750
+carvana,recall@5,0.941000,1.000000,5.900000
+carvana,mAP,0.459000,0.943450,48.445009
+carvana,tar@far=1e-2,0.374000,0.955357,58.135713

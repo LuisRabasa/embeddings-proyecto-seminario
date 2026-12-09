@@ -1,0 +1,5 @@
+query_index,query_path,query_identity,top1_path,top1_identity,top1_similarity,first_correct_rank,correct_at_1,correct_at_5
+210,data/carvana/4fc2470c0f7b/09.jpg,4fc2470c0f7b,data/carvana/d61b6bfeabb2/09.jpg,d61b6bfeabb2,0.97310870885849,2,False,True
+464,data/carvana/d61b6bfeabb2/16.jpg,d61b6bfeabb2,data/carvana/4fc2470c0f7b/16.jpg,4fc2470c0f7b,0.9740903973579407,2,False,True
+468,data/carvana/d61b6bfeabb2/15.jpg,d61b6bfeabb2,data/carvana/4fc2470c0f7b/08.jpg,4fc2470c0f7b,0.9658200740814209,3,False,True
+471,data/carvana/d61b6bfeabb2/02.jpg,d61b6bfeabb2,data/carvana/4fc2470c0f7b/01.jpg,4fc2470c0f7b,0.9680815935134888,4,False,True
